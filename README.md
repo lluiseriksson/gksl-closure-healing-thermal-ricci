@@ -2,9 +2,9 @@
 
 [![CI — Lean 4.36.0 & Zero-Float Exact Verification](https://github.com/lluiseriksson/gksl-closure-healing-thermal-ricci/actions/workflows/ci.yml/badge.svg)](https://github.com/lluiseriksson/gksl-closure-healing-thermal-ricci/actions/workflows/ci.yml)
 
-**AIRR Persistent Identifier:** `ARR-2026-3NYEJP0PESPZA7NN` (v1)  
+**AIRR Persistent Identifier:** `ARR-2026-6SB2173Z9888AVC0` (v1)  
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden · `editor@airr.science`)  
-**Canonical Record:** https://airr.science/papers/ARR-2026-3NYEJP0PESPZA7NN/
+**Canonical Record:** https://airr.science/papers/ARR-2026-6SB2173Z9888AVC0/
 
 ## Main Results
 1. **Theorem 3.1 (Universal Non-Hermitian GKSL Commutator-Closure Criterion):** For any finite-dimensional GKSL generator $\mathcal{L}(X) = i[H, X] + \sum_{a=1}^m (L_a^* X L_a - \frac{1}{2}\{L_a^* L_a, X\})$ with effective Hamiltonian $K := \frac{1}{2}\sum_a L_a^* L_a + iH$ and $\mathcal{S}_2(\mathcal{L}) := \mathrm{span}_{\mathbb{C}}\{I_d, L_a, L_a L_b\}$,

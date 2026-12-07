@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cycle 16 (ARR-2026-3NYEJP0PESPZA7NN) — Zero-Float Exact Q(i) Verification Suite.
+Cycle 16 (ARR-2026-6SB2173Z9888AVC0) — Zero-Float Exact Q(i) Verification Suite.
 
 Standard-library ONLY (ast, fractions, hashlib, json, pathlib). ZERO floats, ZERO
 complex literals, ZERO numpy/scipy/math. Audited via built-in AST guard
@@ -971,7 +971,7 @@ def main():
     canonical = json.dumps(certs, sort_keys=True, separators=(",", ":")).encode("utf-8")
     master_sha = hashlib.sha256(canonical).hexdigest()
     out_obj = {
-        "arr_id": "ARR-2026-3NYEJP0PESPZA7NN",
+        "arr_id": "ARR-2026-6SB2173Z9888AVC0",
         "ast_audit": ast_status,
         "master_sha256": master_sha,
         "certificates": certs,
