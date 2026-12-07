@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Universal Non-Hermitian GKSL Commutator-Closure Criterion, Coherent Hamiltonian Healing, Exact Bohr-RWA Invariance, Thermal Spin-j Curvature, and the Davies Thermal Sign-Change & Connectivity Paradox},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\HB}{\mathrm{HB}}
+\newcommand{\Gl}{\mathrm{Gl}}
+\newcommand{\GAD}{\mathrm{GAD}}
+\newcommand{\degd}{\deg_{\downarrow}}
+
+\title{\bfseries Universal Non-Hermitian GKSL Commutator-Closure Criterion, Coherent Hamiltonian Healing, Exact Bohr--RWA Invariance, Thermal Spin-$j$ Curvature, and the Davies Thermal Sign-Change \& Connectivity Paradox}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the algebraic theory of complete Bakry--\'Emery Ricci curvature $\kappa_{\BE}^{\cb}(\mathcal{L})$ from self-adjoint double-commutator Lindbladians \cite{ErikssonC15} to \emph{completely general} finite-dimensional Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) generators $\mathcal{L}(X) = i[H, X] + \sum_{a=1}^m (L_a^* X L_a - \frac{1}{2}\{L_a^* L_a, X\})$ with arbitrary non-Hermitian jump operators $L_a \in M_d(\C)$ and arbitrary coherent Hamiltonian drift $H = H^*$, resolving Open Problem~1 of \cite{ErikssonC15} and uncovering four unexpected thermal-dissipative curvature laws.
+First (Theorem~\ref{thm:gksl_closure}), via an exact non-Hermitian commutator--derivation identity (Lemma~\ref{lem:master_id}) and the associative identity $[AB, X] = A[B,X] + B[A,X] - [B,[A,X]]$, we prove the universal equivalence
+\[
+  \kappa_{\BE}^{\cb}(\mathcal{L}) > -\infty
+  \iff
+  \bigl[K,\, L_a\bigr] \in \mathcal{S}_2(\mathcal{L}) \quad \forall\, a = 1, \dots, m,
+\]
+where $K := \frac{1}{2}\sum_{b=1}^m L_b^* L_b + iH$ is the conditional non-Hermitian effective Hamiltonian and $\mathcal{S}_2(\mathcal{L}) := \spanop_{\C}\{I_d, L_a, L_a L_b\}$. Immediate consequences include \emph{exact Bohr / Davies RWA invariance} (Corollary~\ref{cor:bohr_rwa}: whenever $[H, L_a] = \omega_a L_a$ with $\omega_a \in \R$, $\Gamma_2^{\cb}(\mathcal{L}_H) \equiv \Gamma_2^{\cb}(\mathcal{L}_0)$ identically) and \emph{constructive coherent Hamiltonian healing with chiral time-reversal asymmetry} (Corollary~\ref{cor:healing}: an explicit $d=3$ two-jump dissipator with $\kappa = -\infty$ is healed to finite $\kappa \in [-63, -62)$ by $+H_{\mathrm{heal}}$, whereas $-H_{\mathrm{heal}}$ collapses back to $-\infty$).
+Second (Theorem~\ref{thm:qubit_gad}), for the thermal qubit generalized amplitude-damping channel with dephasing $g\sigma_z$ and Bohr drift $\frac{\omega}{2}\sigma_z$, we derive the exact closed-form curvature across all $(p, g, \omega)$, proving exact thermal invariance $\kappa(p, 0, \omega) \equiv \frac{1}{2}$, exact zero-temperature piecewise law $\kappa(0, g, \omega) = \min(\frac{1}{2}, 2g)$ for $g > 0$ (with a discontinuous jump from $0$ to $\frac{1}{2}$ at $g = 0$ and a non-monotonic weak-dephasing dip for $0 < g < \frac{1}{4}$), and an \emph{isospectral phase crossing} at $g = \frac{1}{4}$ where the curvature becomes identically rational: $\kappa(p, \frac{1}{4}, \omega) = \frac{1}{2} + p(1 - p)$.
+Third (Theorem~\ref{thm:spin_j_ladder}), for thermal spin-$j$ ladder generators ($L_1 = \sqrt{p} J_+$, $L_2 = \sqrt{1-p} J_-$, $L_3 = \sqrt{g} J_z$, $H = \omega J_z$) on every spin $j \in \frac{1}{2}\Z_{\ge 2}$, we construct an explicit 3-term analytic subdiagonal witness proving $\kappa_{\BE}^{\cb} \le \frac{1}{2} - \frac{1}{4g} - (j + \frac{1}{2})|1 - 2p|$ for all $g > 0, p \in [0, 1], \omega \in \R$ (explaining both $-\infty$ collapse at $g=0$ and finite-temperature erasure of the Berger boson--fermion parity dichotomy \cite{ErikssonC14}), with exact global attainment certified over $\Q(i)$ for $j = 1, \frac{3}{2}$.
+Fourth (Theorems~\ref{thm:davies_edge}--\ref{thm:heat_bath_singularity}), for general thermal Davies generators on any graph $G$, we prove an exact universal edge-curvature formula yielding a \emph{low-temperature cascade obstruction} ($\limsup_{\beta\to\infty}\kappa \le -\frac{1}{2}$ whenever $G$ contains the triangle $(0,1,2)$, including $K_d$ for all $d \ge 3$), contrasted with the exact nearest-neighbor law $\kappa_{\BE}^{\cb}(\mathcal{L}_{P_3}^{\Gl}(\beta)) = \frac{3}{10}\frac{e^{-\beta}}{1+e^{-\beta}} > 0$ for all $\beta \ge 0$ (\emph{Thermal Connectivity Paradox}: adding the edge $0\leftrightarrow 2$ strictly increases the spectral gap yet destroys Bakry--\'Emery positivity above $\beta_c^{\Gl} \approx 1.3979$). Finally, for qutrit Heat-Bath dynamics we derive the exact global rational curvature $\kappa_0(p_0,p_1,p_2)$, proving a \emph{directional essential singularity} at zero temperature $(1,0,0)$ with directional limit $-\frac{r^2-r+1}{2(r^2+3r+1)} \in [-\frac{1}{2}, -\frac{1}{10}]$ ($r = p_1/p_2$) versus the discontinuous jump $+1$ to $\kappa_{\HB}(1,0,0) = +\frac{1}{2}$.
+All core polynomial identities, SOS inequalities, and sign-change brackets are formalized in standalone zero-Mathlib Lean~4.36.0 (15 theorems, \texttt{-DwarningAsError=true}, zero \texttt{sorry}) and paired with an AST-clean zero-float $\Q(i)$ verification suite.
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+
+The completely bounded (complete) Bakry--\'Emery gradient estimate $\mathrm{BE}_{\cb}(\kappa)$ of Carlen--Maas \cite{CarlenMaas2017}, Gao--Junge--LaRacuente \cite{GaoJungeLaRacuente2020}, Wirth--Zhang \cite{WirthZhang2021,WirthZhang2023}, and Brannan--Gao--Junge \cite{BrannanGaoJunge2022} plays a central role in noncommutative optimal transport and tensor-stable quantum functional inequalities (such as complete modified logarithmic Sobolev inequalities, CMLSI). In our companion paper \cite{ErikssonC15}, we resolved the finiteness vs.\ $-\infty$ collapse problem for \emph{self-adjoint double-commutator} Lindbladians $\mathcal{L}(X) = -\sum_a w_a [H_a, [H_a, X]]$ ($H_a = H_a^*$) via the degree-2 commutator-closure criterion $[C_{\mathcal{H},w}, H_a] \in \mathcal{S}_2(\mathcal{H})$. However, open quantum systems in physics and quantum information—such as thermal Davies baths, amplitude-damping channels, spin ladders, and driven-dissipative cavities—are governed by \emph{non-Hermitian} jump operators $L_a \neq L_a^*$ together with a \emph{coherent Hamiltonian drift} $i[H, X]$:
+\begin{equation}
+\label{eq:gksl_general}
+  \mathcal{L}(X)
+  \;=\; i[H, X] + \sum_{a=1}^{m} \left(L_a^* X L_a - \frac{1}{2}\{L_a^* L_a, X\}\right)
+  \;=\; \sum_{a=1}^{m} L_a^* X L_a - K^* X - X K,
+\end{equation}
+where $H = H^* \in M_d(\C)$ and
+\begin{equation}
+\label{eq:Keff}
+  K \;:=\; \frac{1}{2}\sum_{a=1}^{m} L_a^* L_a + i H
+\end{equation}
+is the conditional non-Hermitian effective Hamiltonian of quantum trajectory theory. Open Problem~1 of \cite{ErikssonC15} asked how commutator closure generalizes to \eqref{eq:gksl_general}, and how coherent Hamiltonians and finite-temperature detailed balance reshape $\kappa_{\BE}^{\cb}(\mathcal{L})$.
+
+This paper answers both questions completely through five structural theorems backed by dual machine verification (Table~\ref{tab:verification_boundary}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Universal Non-Hermitian GKSL Closure, Bohr--RWA Invariance \& Hamiltonian Healing (Section~\ref{sec:closure}):} Without assuming Hermiticity, detailed balance, or linear independence, $\kappa_{\BE}^{\cb}(\mathcal{L}) > -\infty$ if and only if $[K, L_a] \in \mathcal{S}_2(\mathcal{L}) := \spanop_{\C}\{I_d, L_a, L_a L_b\}$ for all $a = 1,\dots,m$ (Theorem~\ref{thm:gksl_closure}). Consequently, any secular/RWA Bohr Hamiltonian satisfying $[H, L_a] = \omega_a L_a$ ($\omega_a \in \R$) cancels \emph{identically} from $\Gamma_2^{\cb}$ (Corollary~\ref{cor:bohr_rwa}), while a suitably chosen non-commuting Hamiltonian $+H_{\mathrm{heal}}$ can \emph{heal} a dissipative $\kappa = -\infty$ system to finite curvature whereas $-H_{\mathrm{heal}}$ collapses back to $-\infty$ (Corollary~\ref{cor:healing}).
+  \item \textbf{Thermal Qubit GAD + Dephasing + Bohr Drift Law (Section~\ref{sec:qubit_gad}):} Exact closed-form curvature for all $(p, g, \omega)$, proving exact thermal invariance $\kappa(p, 0, \omega) \equiv \frac{1}{2}$, zero-temperature piecewise law $\kappa(0, g, \omega) = \min(\frac{1}{2}, 2g)$ ($g > 0$) with weak-dephasing dip for $0 < g < \frac{1}{4}$, and an isospectral crossing at $g = \frac{1}{4}$ with exact rational curvature $\kappa(p, \frac{1}{4}, \omega) = \frac{1}{2} + p(1 - p)$ (Theorem~\ref{thm:qubit_gad}).
+  \item \textbf{Thermal Spin-$j$ Ladder + $g J_z$ Law \& Erasure of Boson--Fermion Parity (Section~\ref{sec:spin_j}):} Explicit 3-term analytic subdiagonal witness valid for \emph{every} spin $j \in \frac{1}{2}\Z_{\ge 2}$, proving $\kappa_{\BE}^{\cb} \le \frac{1}{2} - \frac{1}{4g} - (j + \frac{1}{2})|1 - 2p|$ for all $g > 0, p \in [0, 1], \omega \in \R$ (Theorem~\ref{thm:spin_j_ladder}), with global equality certified over $\Q(i)$ for $j = 1, \frac{3}{2}$.
+  \item \textbf{Universal Davies Edge Curvature, Cascade Obstruction \& Thermal Connectivity Paradox (Section~\ref{sec:davies_paradox}):} Exact edge-curvature formula on arbitrary weighted graphs $G$ (Theorem~\ref{thm:davies_edge}), proving that every graph on $d \ge 3$ levels containing the triangle $(0, 1, 2)$ satisfies $\limsup_{\beta\to\infty}\kappa_{\BE}^{\cb}(\mathcal{L}_G^{\Gl}(\beta)) \le -\frac{1}{2}$ (Corollary~\ref{cor:cascade}), contrasted with exact global positivity $\kappa_{\BE}^{\cb}(\mathcal{L}_{P_3}^{\Gl}(\beta)) = \frac{3}{10}\frac{e^{-\beta}}{1+e^{-\beta}} > 0$ for all $\beta \ge 0$ on the nearest-neighbor chain $P_3$ (Theorem~\ref{thm:p3_paradox}) and certified positivity on $P_4$ vs.\ negativity on $K_4$.
+  \item \textbf{Exact Rational Qutrit Heat-Bath Law \& Zero-Temperature Directional Essential Singularity (Section~\ref{sec:heat_bath}):} Exact global rational curvature $\kappa_0(p_0, p_1, p_2)$ for all $p_0 \ge p_1 \ge p_2 > 0$ (Theorem~\ref{thm:heat_bath_singularity}), proving that $\lim_{p_0\to 1,\, p_1/p_2=r}\kappa_0 = -\frac{r^2-r+1}{2(r^2+3r+1)} \in [-\frac{1}{2}, -\frac{1}{10}]$ while $\kappa_{\HB}(1,0,0) = +\frac{1}{2}$ (a discontinuous $+1$ jump at exact zero temperature).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Verification boundary between analytical proofs in this paper (including Appendix~\ref{app:davies_blocks}), Layer-1 Lean~4.36.0 formalization (\texttt{Init}-only, 15 theorems, \texttt{-DwarningAsError=true}), and Layer-2 zero-float $\Q(i)$ verification.}
+\label{tab:verification_boundary}
+\begin{tabular}{@{}p{3.2cm}p{4.4cm}p{3.8cm}p{3.4cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Analytical Proof (Paper)} & \textbf{Lean~4.36.0 (Layer 1)} & \textbf{Zero-Float $\Q(i)$ (Layer 2)} \\
+\midrule
+Thm.~\ref{thm:gksl_closure} \& Cors.~\ref{cor:bohr_rwa}--\ref{cor:healing} (GKSL closure, RWA, healing) & Complete iff proof (all $d, m, L_a, H$) + Bohr cancellation & Thms.~1--3 ($[AB,X]$ on $M_3(\Z)$, cross-leak $<0$, Bohr cancel) & Suite~1: full $27^2$ healing ($0,+H,-H$), $27^2$ RWA identity, 10 exact cases \\
+Thm.~\ref{thm:qubit_gad} (Qubit GAD $+g\sigma_z$) & Complete $U(1)$ 4-block proof (all $p, g, \omega$) & Thms.~4--6 (trace sym., $g=\frac{1}{4}$ crossing, $g=0,q=0$ limits, rational split) & Suite~2: full $8^2$ exact attainment at $g=0$, $p=0$, and $g=\frac{1}{4}$ \\
+Thm.~\ref{thm:spin_j_ladder} (Spin-$j$ thermal ladder) & Complete all-$j\ge 1$ 3-term witness proof & Thms.~7--8 (all-$(j,g,p,t)$ exact square, Berger erasure threshold) & Suite~3: $g=0$ collapse ($j=1..2$), witness ($j=1..3$), full $27^2,64^2$ global PSD \\
+Thms.~\ref{thm:davies_edge}--\ref{thm:p3_paradox} (Davies edge \& $P_3$ vs $K_3$) & Universal graph formula + complete $P_3$ 15-block proof & Thms.~9--11 ($K_3$ root bracket, all-$(a,b)$ $P_3$ min, triangle obstruction) & Suite~4: full $27^2$ $P_3$ \& $K_3$ exact attainment + full $64^2$ $P_4>0$ vs $K_4<0$ \\
+Thm.~\ref{thm:heat_bath_singularity} (Heat-Bath $d=3$ singularity) & Exact Schur complement + global ordering + directional limit & Thms.~12--15 ($S_{\HB}>0$ ordering, $1\times 1$ dom., Gibbs bracket, SOS range) & Suite~5: full $27^2$ exact attainment (7 dists) + exact $T=0$ jump $+\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries and the Non-Hermitian GKSL Master Identity}
+\label{sec:prelim}
+
+Let $\mathcal{L} : M_d(\C) \to M_d(\C)$ be a general finite-dimensional GKSL generator in the Heisenberg picture as in \eqref{eq:gksl_general}, with non-Hermitian jump operators $L_1, \dots, L_m \in M_d(\C)$, Hermitian Hamiltonian $H = H^* \in M_d(\C)$, and effective Hamiltonian $K = \frac{1}{2}\sum_{a=1}^m L_a^* L_a + iH$ from \eqref{eq:Keff} (so that $K^* = \frac{1}{2}\sum_a L_a^* L_a - iH$ and $\mathcal{L}(X) = \sum_a L_a^* X L_a - K^* X - X K$). Note that $\mathcal{L}$ need not be self-adjoint with respect to any state, and the jump operators need not be normal or linearly independent.
+
+The first and second carr\'e du champ sesquilinear forms on $M_d(\C)$ are
+\begin{align}
+  \Gamma(X, Y) &:= \frac{1}{2}\Bigl(\mathcal{L}(X^* Y) - \mathcal{L}(X)^* Y - X^* \mathcal{L}(Y)\Bigr), \label{eq:gamma_def} \\
+  \Gamma_2(X, Y) &:= \frac{1}{2}\Bigl(\mathcal{L}\bigl(\Gamma(X, Y)\bigr) - \Gamma\bigl(\mathcal{L}(X), Y\bigr) - \Gamma\bigl(X, \mathcal{L}(Y)\bigr)\Bigr). \label{eq:gamma2_def}
+\end{align}
+Following \cite{GaoJungeLaRacuente2020,WirthZhang2021,BrannanGaoJunge2022,ErikssonC15}, $\mathcal{L}$ satisfies the complete Bakry--\'Emery gradient estimate $\mathrm{BE}_{\cb}(\kappa)$ if for every ancilla dimension $n \ge 1$ and every $X = (X_{ij}) \in M_n(M_d(\C))$, $[\Gamma_2(X_{ij}, X_{kl})] \ge \kappa [\Gamma(X_{ij}, X_{kl})]$ in $M_n(M_d(\C))_+$, with optimal curvature $\kappa_{\BE}^{\cb}(\mathcal{L}) := \sup\{\kappa \in \R : \mathrm{BE}_{\cb}(\kappa)\text{ holds}\} \in [-\infty, \infty)$. By Choi positivity, $\mathrm{BE}_{\cb}(\kappa)$ is equivalent to $Q_2 \ge \kappa Q_1$ on the $d^3$-dimensional Hilbert space $\mathcal{V}_d := M_d(\C) \otimes \C^d$, where for $z = \sum_j X_j \otimes v_j$ and $W = \sum_k Y_k \otimes w_k$,
+\[
+  \langle W, Q_1 z\rangle = \sum_{j,k} \langle w_k, \Gamma(Y_k, X_j) v_j\rangle,
+  \qquad
+  \langle W, Q_2 z\rangle = \sum_{j,k} \langle w_k, \Gamma_2(Y_k, X_j) v_j\rangle.
+\]
+Identifying $z = \sum_j X_j \otimes v_j \in \mathcal{V}_d$ uniquely with its linear map $\Phi_z : M_d(\C) \to \C^d$, $\Phi_z(A) := \sum_j X_j A v_j$, we define the noncommutative derivation $\partial_a(X) := [L_a, X]$ and its action on $\mathcal{V}_d$:
+\begin{align}
+  D_a(z) &:= \sum_j \partial_a(X_j) v_j = L_a \Phi_z(I) - \Phi_z(L_a), \label{eq:Da_gksl} \\
+  H_{ba}(z) &:= \sum_j \partial_b(\partial_a(X_j)) v_j = L_b L_a \Phi_z(I) - L_b \Phi_z(L_a) - L_a \Phi_z(L_b) + \Phi_z(L_a L_b). \label{eq:Hba_gksl}
+\end{align}
+
+\begin{lemma}[Non-Hermitian GKSL Master Commutator--Derivation Identity]
+\label{lem:master_id}
+For any finite-dimensional GKSL generator \eqref{eq:gksl_general} with effective Hamiltonian $K = \frac{1}{2}\sum_{b=1}^m L_b^* L_b + iH$ and $\partial_a(X) := [L_a, X]$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $2\Gamma(X, Y) = \sum_{a=1}^m \partial_a(X)^* \partial_a(Y)$ (independent of $H$).
+  \item $4\Gamma_2(X, Y) = \sum_{a,b=1}^m (\partial_b \partial_a X)^* (\partial_b \partial_a Y) + \sum_{a=1}^m \Bigl( ([\mathcal{L}, \partial_a] X)^* (\partial_a Y) + (\partial_a X)^* ([\mathcal{L}, \partial_a] Y) \Bigr)$.
+  \item The superoperator commutator $[\mathcal{L}, \partial_a](X) := \mathcal{L}([L_a, X]) - [L_a, \mathcal{L}(X)]$ satisfies the exact universal identity
+  \begin{equation}
+  \label{eq:master_comm}
+    \bigl[\mathcal{L}, \partial_a\bigr](X)
+    \;=\; \bigl[\, [K, L_a],\; X \,\bigr]
+    \;+\; \sum_{b=1}^{m} L_b^* \bigl[\, [L_a, L_b],\; X \,\bigr]
+    \;-\; \sum_{b=1}^{m} \bigl[L_b^*, L_a\bigr]\, \partial_b(X).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $i[H, \cdot]$ is a $*$-derivation, $i[H, X^* Y] - (i[H, X])^* Y - X^*(i[H, Y]) = 0$. For the dissipative part, direct expansion gives
+\[
+  L_a^* X^* Y L_a - L_a^* X^* L_a Y - X^* L_a^* Y L_a + X^* L_a^* L_a Y
+  = (L_a X - X L_a)^* (L_a Y - Y L_a) = \partial_a(X)^* \partial_a(Y).
+\]
+(b) Applying (a) to the pair $(A, B) = (\partial_a X, \partial_a Y)$ gives
+\[
+  \mathcal{L}\bigl(\partial_a(X)^* \partial_a(Y)\bigr)
+  = \sum_{b=1}^m (\partial_b \partial_a X)^* (\partial_b \partial_a Y)
+    + \mathcal{L}(\partial_a X)^* \partial_a(Y) + \partial_a(X)^* \mathcal{L}(\partial_a Y).
+\]
+Subtracting $2\Gamma(\mathcal{L}(X), Y) + 2\Gamma(X, \mathcal{L}(Y)) = \sum_a \bigl((\partial_a \mathcal{L}(X))^* \partial_a(Y) + \partial_a(X)^* (\partial_a \mathcal{L}(Y))\bigr)$ and noting that $\mathcal{L}$ preserves adjoints ($\mathcal{L}(A^*) = \mathcal{L}(A)^*$) yields (b).
+
+(c) Write $\mathcal{L}(Y) = \sum_b L_b^* Y L_b - K^* Y - Y K$. For the effective-Hamiltonian part,
+\begin{align*}
+  &-(K^* [L_a, X] + [L_a, X] K) + [L_a, K^* X + X K] \\
+  &\quad = (-K^* L_a + L_a K^*) X + X (L_a K - K L_a)
+   = -[K^*, L_a] X - X [K, L_a].
+\end{align*}
+For the jump part, using $X L_b = L_b X - \partial_b(X)$,
+\begin{align*}
+  \sum_{b=1}^{m} \Bigl(L_b^* [L_a, X] L_b - [L_a, L_b^* X L_b]\Bigr)
+  &= \sum_{b=1}^{m} \Bigl([L_b^*, L_a] X L_b + L_b^* X [L_b, L_a]\Bigr) \\
+  &= \sum_{b=1}^{m} [L_b^*, L_a] L_b X + \sum_{b=1}^{m} L_b^* X [L_b, L_a] - \sum_{b=1}^{m} [L_b^*, L_a] \partial_b(X).
+\end{align*}
+Now simplify the coefficient of $X$ on the left using $K + K^* = \sum_b L_b^* L_b$:
+\begin{align*}
+  \sum_{b=1}^{m} [L_b^*, L_a] L_b - [K^*, L_a]
+  &= \sum_{b=1}^{m} L_b^* [L_a, L_b] + \sum_{b=1}^{m} L_b^* L_b L_a - L_a \sum_{b=1}^{m} L_b^* L_b - [K^*, L_a] \\
+  &= \sum_{b=1}^{m} L_b^* [L_a, L_b] + [K + K^*, L_a] - [K^*, L_a]
+   = \sum_{b=1}^{m} L_b^* [L_a, L_b] + [K, L_a].
+\end{align*}
+Combining with $-X[K, L_a]$ and $\sum_b L_b^* X [L_b, L_a] = -\sum_b L_b^* X [L_a, L_b]$ yields \eqref{eq:master_comm} identically.
+\end{proof}
+
+\section{Universal Non-Hermitian GKSL Closure, Bohr--RWA Invariance, and Coherent Hamiltonian Healing}
+\label{sec:closure}
+
+Define the degree-2 jump-operator span $\mathcal{S}_2(\mathcal{L}) := \spanop_{\C}\{I_d, L_a, L_a L_b : 1 \le a, b \le m\} \subseteq M_d(\C)$.
+
+\begin{theorem}[Universal Non-Hermitian GKSL Commutator-Closure Criterion]
+\label{thm:gksl_closure}
+For \emph{any} finite-dimensional GKSL generator $\mathcal{L}$ of the form \eqref{eq:gksl_general} ($L_1, \dots, L_m \in M_d(\C)$ arbitrary, $H = H^* \in M_d(\C)$ arbitrary, with $K = \frac{1}{2}\sum_{b=1}^m L_b^* L_b + iH$),
+\begin{equation}
+\label{eq:gksl_closure_iff}
+  \kappa_{\BE}^{\cb}(\mathcal{L}) > -\infty
+  \iff
+  \bigl[K,\, L_a\bigr] \in \mathcal{S}_2(\mathcal{L}) \quad \text{for all } a = 1, \dots, m.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Recall that for finite-dimensional Hermitian matrices $(Q_1, Q_2)$ with $Q_1 \ge 0$, there exists $\kappa > -\infty$ with $Q_2 \ge \kappa Q_1$ if and only if (i)~$Q_2|_{\ker Q_1} \ge 0$ and (ii)~$\mathcal{N} := \ker(Q_1) \cap \ker(Q_2|_{\ker Q_1}) \subseteq \ker(Q_2)$.
+
+By Lemma~\ref{lem:master_id}(a), $2\langle z, Q_1 z\rangle = \sum_a \|D_a(z)\|^2 \ge 0$, so $z \in \ker(Q_1)$ iff $D_a(z) = 0$ for all $a$, i.e.\ $\Phi_z(L_a) = L_a u$ where $u := \Phi_z(I)$. On $\ker(Q_1)$, the cross terms in Lemma~\ref{lem:master_id}(b) vanish, leaving
+\[
+  4\langle z, Q_2 z\rangle = \sum_{a,b=1}^{m} \|H_{ba}(z)\|^2 = \sum_{a,b=1}^{m} \|\Phi_z(L_a L_b) - L_a L_b u\|^2 \ge 0.
+\]
+Hence condition~(i) holds \emph{unconditionally} for every GKSL generator, and $z \in \mathcal{N}$ if and only if
+\begin{equation}
+\label{eq:N_char_gksl}
+  \Phi_z(A) = A u \qquad \forall\, A \in \mathcal{S}_2(\mathcal{L}), \qquad u = \Phi_z(I).
+\end{equation}
+Now let $z = \sum_j X_j \otimes v_j \in \mathcal{N}$ and $W = \sum_k Y_k \otimes w_k \in \mathcal{V}_d$ be arbitrary. Because $D_a(z) = 0$ and $H_{ba}(z) = 0$ for all $a, b$, the Hessian and first cross term in Lemma~\ref{lem:master_id}(b) vanish identically, leaving
+\[
+  4\langle W, Q_2 z\rangle = \sum_{a=1}^{m} \Bigl\langle D_a(W),\; \sum_j \bigl[\mathcal{L}, \partial_a\bigr](X_j) v_j \Bigr\rangle.
+\]
+Substitute \eqref{eq:master_comm}: the third term $-\sum_b [L_b^*, L_a] D_b(z)$ vanishes; by the Jacobi identity, the second term is $\sum_b L_b^* (H_{ab}(z) - H_{ba}(z)) = 0$; and the first term gives $\sum_j [[K, L_a], X_j] v_j = [K, L_a] u - \Phi_z([K, L_a])$. We obtain the exact universal cross-block pairing identity
+\begin{equation}
+\label{eq:gksl_cross_pairing}
+  4\langle W, Q_2 z\rangle
+  \;=\; \sum_{a=1}^{m} \Bigl\langle D_a(W),\; \bigl[K, L_a\bigr] u - \Phi_z\bigl([K, L_a]\bigr) \Bigr\rangle
+  \qquad (\forall\, z \in \mathcal{N},\; W \in \mathcal{V}_d).
+\end{equation}
+
+\emph{Sufficiency ($\Leftarrow$).} If $[K, L_a] \in \mathcal{S}_2(\mathcal{L})$ for all $a$, then \eqref{eq:N_char_gksl} implies $\Phi_z([K, L_a]) = [K, L_a] u$ for every $z \in \mathcal{N}$, so \eqref{eq:gksl_cross_pairing} yields $\langle W, Q_2 z\rangle = 0$ for all $W$, hence $\mathcal{N} \subseteq \ker(Q_2)$ and $\kappa_{\BE}^{\cb}(\mathcal{L}) > -\infty$. (Equivalently, using the associative identity $[AB, X] = A[B,X] + B[A,X] - [B,[A,X]]$—formalized in Lean~4 Theorem~1—every term in $[\mathcal{L}, \partial_a](X)$ becomes a fixed left-module combination of $\partial_b X$ and $\partial_c \partial_b X$, giving an explicit lower bound via matrix Cauchy--Schwarz.)
+
+\emph{Necessity ($\Rightarrow$).} Suppose $M_{a_0} := [K, L_{a_0}] \notin \mathcal{S}_2(\mathcal{L})$ for some $a_0$. Pick a linear functional $\ell : M_d(\C) \to \C$ with $\ell|_{\mathcal{S}_2(\mathcal{L})} = 0$ and $\ell(M_{a_0}) = 1$, fix a unit vector $e \in \C^d$, and define $z \in \mathcal{V}_d$ by $\Phi_z(A) := \ell(A) e$ ($u = 0$, so $z \in \mathcal{N}$). Even if $\{I_d, L_1, \dots, L_m\}$ is linearly dependent, any relation $\alpha I_d + \sum_a c_a L_a = 0$ implies $\sum_a c_a M_a = [K, -\alpha I_d] = 0$ and hence $\sum_a c_a \ell(M_a) e = 0$; therefore there exists $W \in \mathcal{V}_d$ with $\Phi_W(I) = 0$ and $\Phi_W(L_a) = -\ell(M_a) e$ for all $a$. Then $D_a(W) = \ell(M_a) e$ and $[K, L_a] u - \Phi_z([K, L_a]) = -\ell(M_a) e$, so \eqref{eq:gksl_cross_pairing} yields
+\[
+  4\langle W, Q_2 z\rangle = -\sum_{a=1}^{m} |\ell(M_a)|^2 \le -1 < 0.
+\]
+Evaluating $Q_2 - \kappa Q_1$ on $W + t z$ as $t \to +\infty$ gives $\langle W, (Q_2 - \kappa Q_1) W\rangle + 2t \operatorname{Re}\langle W, Q_2 z\rangle \to -\infty$ for every $\kappa \in \R$ (Lean~4 Theorem~2), proving $\kappa_{\BE}^{\cb}(\mathcal{L}) = -\infty$.
+\end{proof}
+
+Note that when $L_a = \sqrt{w_a} H_a$ ($H_a = H_a^*$) and $H = 0$, we have $K = \frac{1}{2} C_{\mathcal{H},w}$, recovering Theorem~3.1 of \cite{ErikssonC15} as a special case. Beyond the self-adjoint setting, Theorem~\ref{thm:gksl_closure} and Lemma~\ref{lem:master_id} immediately yield two striking coherent-Hamiltonian phenomena:
+
+\begin{corollary}[Exact Bohr / Davies RWA Invariance]
+\label{cor:bohr_rwa}
+Suppose the coherent Hamiltonian $H = H^*$ acts diagonally on the jump operators with real Bohr frequencies $\omega_a \in \R$:
+\begin{equation}
+\label{eq:rwa_cond}
+  \bigl[H, L_a\bigr] = \omega_a L_a \qquad (a = 1, \dots, m),
+\end{equation}
+as holds for \emph{every} thermal Davies generator in the secular / rotating-wave approximation. Then $\Gamma_2^{\cb}(\mathcal{L}_H) \equiv \Gamma_2^{\cb}(\mathcal{L}_0)$ identically as Hermitian forms on $\mathcal{V}_d$, and in particular
+\[
+  \kappa_{\BE}^{\cb}(\mathcal{L}_H) \;\equiv\; \kappa_{\BE}^{\cb}(\mathcal{L}_0)
+\]
+for all values of the Bohr frequencies $\{\omega_a\} \subset \R$.
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:master_comm}, replacing $H = 0$ by $H$ adds $[[iH, L_a], X] = i\omega_a \partial_a(X)$ to $[\mathcal{L}, \partial_a](X)$. Its contribution to $4\Gamma_2(X, Y)$ in Lemma~\ref{lem:master_id}(b) is
+\[
+  \sum_{a=1}^{m} \Bigl( (i\omega_a \partial_a X)^* \partial_a(Y) + \partial_a(X)^* (i\omega_a \partial_a Y) \Bigr)
+  = \sum_{a=1}^{m} (-i\omega_a + i\omega_a)\, \partial_a(X)^* \partial_a(Y) \equiv 0
+\]
+(Lean~4 Theorem~3), leaving $\Gamma_2(X, Y)$—and hence $Q_2$ on $\mathcal{V}_d$—entrywise invariant.
+\end{proof}
+
+\begin{corollary}[Constructive Coherent Hamiltonian Healing \& Chiral Time-Reversal Asymmetry]
+\label{cor:healing}
+Adding a non-commuting coherent Hamiltonian $H$ can either destroy finiteness (e.g.\ generic $H$ on a 2-qubit Pauli Lindbladian drops $\kappa = 2$ to $-\infty$) or \emph{heal} an infinite-collapse dissipator to finite curvature—chirally, with opposite sign $-H$ collapsing back to $-\infty$. Explicitly, in $d = 3$ with
+\[
+  L_1 = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+  L_2 = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & i & 0 \end{pmatrix}, \qquad
+  H_{\mathrm{heal}} = \begin{pmatrix} -\frac{53}{6} & 4 + i & 0 \\ 4 - i & -\frac{4}{3} & 4 + \frac{i}{2} \\ 0 & 4 - \frac{i}{2} & \frac{61}{6} \end{pmatrix},
+\]
+one has $\dim_{\C} \mathcal{S}_2(\{L_1, L_2\}) = 7 < 9$, and Suite~1a of \texttt{verify\_zero\_float.py} certifies exactly over $\Q(i)$ on the full $27\times 27$ space $\mathcal{V}_3$ that:
+\[
+  \kappa_{\BE}^{\cb}(\mathcal{L}_{0}) = -\infty, \qquad
+  -63 \le \kappa_{\BE}^{\cb}(\mathcal{L}_{+H_{\mathrm{heal}}}) < -62 \;\; (\text{finite}), \qquad
+  \kappa_{\BE}^{\cb}(\mathcal{L}_{-H_{\mathrm{heal}}}) = -\infty.
+\]
+\end{corollary}
+
+\begin{proof}
+Set $K_0 := \frac{1}{2}(L_1^* L_1 + L_2^* L_2)$. Direct $\Q(i)$ rank evaluation confirms $[K_0, L_a] \notin \mathcal{S}_2(\mathcal{L})$, whereas $[K_0 + iH_{\mathrm{heal}}, L_a] \in \mathcal{S}_2(\mathcal{L})$ for both $a = 1, 2$ (hence $[K_0 - iH_{\mathrm{heal}}, L_a] = 2[K_0, L_a] - [K_0 + iH_{\mathrm{heal}}, L_a] \notin \mathcal{S}_2(\mathcal{L})$). Full $27\times 27$ exact cross-leak and Sylvester $LDL^*$ checks confirm the stated $-\infty$ collapses and exact finite enclosure $[-63, -62)$.
+\end{proof}
+
+\section{Exact Thermal Qubit GAD + Dephasing + Bohr Drift Law}
+\label{sec:qubit_gad}
+
+Consider the canonical thermal qubit generator combining generalized amplitude damping (GAD) with pure dephasing $g \ge 0$ and Bohr drift $\omega \in \R$:
+\begin{equation}
+\label{eq:qubit_gad}
+  L_1 = \sqrt{p}\,\sigma_+, \qquad L_2 = \sqrt{1-p}\,\sigma_-, \qquad L_3 = \sqrt{g}\,\sigma_z, \qquad H = \frac{\omega}{2}\sigma_z,
+\end{equation}
+where $p \in [0, 1]$ parameterizes the Gibbs excited-state population ($\sigma_+ = E_{01}, \sigma_- = E_{10}, \sigma_z = E_{00} - E_{11}$).
+
+\begin{theorem}[Exact Thermal Qubit GAD + Dephasing Law \& Isospectral Crossing]
+\label{thm:qubit_gad}
+For all $p \in [0, 1]$, $g \ge 0$, and $\omega \in \R$, $\kappa_{\BE}^{\cb}(\mathcal{L}_{\GAD}(p, g, \omega))$ is independent of $\omega$ and satisfies:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item For $g > 0$, $\kappa_{\BE}^{\cb}(\mathcal{L}_{\GAD}(p, g, \omega)) = \min_{r \in \{p, 1-p\}} \lambda_{\min}\bigl(M_{\GAD}(r, g)\bigr)$, where
+  \begin{equation}
+  \label{eq:M_gad}
+    M_{\GAD}(r, g) := \begin{pmatrix}
+      \dfrac{3 - 2r}{2} & \dfrac{1-r}{2}\sqrt{\dfrac{r}{g}} \\[8pt]
+      \dfrac{1-r}{2}\sqrt{\dfrac{r}{g}} & 2g + r + \dfrac{r(1-r)}{4g}
+    \end{pmatrix}.
+  \end{equation}
+  \item \emph{Exact phase crossing at $g = \frac{1}{4}$:} The trace $\Tr M_{\GAD}(r, g) = \frac{3}{2} + 2g + \frac{r(1-r)}{4g}$ is symmetric under $r \leftrightarrow 1 - r$, while
+  \begin{equation}
+  \label{eq:gad_det_diff}
+    \det M_{\GAD}(r, g) - \det M_{\GAD}(1 - r, g) = (2r - 1)\left(\frac{1}{2} - 2g\right)
+  \end{equation}
+  (Lean~4 Theorem~4). Thus the minimizing branch is $r = \min(p, 1-p)$ for $0 < g < \frac{1}{4}$ and $r = \max(p, 1-p)$ for $g > \frac{1}{4}$; at the exact isospectral crossing $g = \frac{1}{4}$, both blocks share the identical exact rational spectrum $\{\frac{1}{2} + p(1-p),\, \frac{3}{2}\}$ (Lean~4 Theorem~6), giving
+  \[
+    \kappa_{\BE}^{\cb}\!\left(\mathcal{L}_{\GAD}\bigl(p, \tfrac{1}{4}, \omega\bigr)\right) = \frac{1}{2} + p(1 - p) \qquad \forall\, p \in [0, 1].
+  \]
+  \item \emph{Exact thermal invariance at $g = 0$ and zero-temperature piecewise law ($p \in \{0, 1\}$):} At $g = 0$ (pure GAD), $\kappa_{\BE}^{\cb}(\mathcal{L}_{\GAD}(p, 0, \omega)) \equiv \frac{1}{2}$ for all $p \in [0, 1]$ and $\omega \in \R$. At zero temperature ($p \in \{0, 1\}$) with positive dephasing $g > 0$,
+  \[
+    \kappa_{\BE}^{\cb}(\mathcal{L}_{\GAD}(0, g, \omega))
+    = \kappa_{\BE}^{\cb}(\mathcal{L}_{\GAD}(1, g, \omega))
+    = \min\!\left(\frac{1}{2},\, 2g\right) \qquad (\forall\, g > 0,\ \omega \in \R),
+  \]
+  exhibiting both exact dephasing saturation at $\frac{1}{2}$ for all $g \ge \frac{1}{4}$ and a discontinuous $+1/2$ jump at $g = 0$ ($\lim_{g\to 0^+} \kappa_{\GAD}(0, g) = 0 < \frac{1}{2} = \kappa_{\GAD}(0, 0)$), together with a non-monotonic weak-dephasing dip below $\frac{1}{2}$ for $0 < p < \frac{1}{2}$ and $0 < g < \frac{1}{4}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $[H, \sigma_\pm] = \pm \omega \sigma_\pm$ and $[H, \sigma_z] = 0$, Corollary~\ref{cor:bohr_rwa} eliminates $\omega$ identically. Under the diagonal $U(1)$ symmetry generated by $\sigma_z$, the $8$-dimensional space $\mathcal{V}_2 = M_2(\C)\otimes\C^2$ decomposes orthogonally into four blocks: two $1\times 1$ blocks $E_{01}\otimes e_0$ and $E_{10}\otimes e_1$ with identical large eigenvalue $4g + \frac{1}{2}$, and two $3\times 3$ blocks $\spanop\{E_{00}\otimes e_1, E_{10}\otimes e_0, E_{11}\otimes e_1\}$ (parameter $r = p$) and $\spanop\{E_{00}\otimes e_0, E_{01}\otimes e_1, E_{11}\otimes e_0\}$ (parameter $r = 1 - p$).
+
+In the $r = p$ block, $I_2 \otimes e_1 = E_{00}\otimes e_1 + E_{11}\otimes e_1$ lies in $\ker(Q_1)\cap\ker(Q_2)$. On the quotient basis $u_1 = E_{00}\otimes e_1$ and $u_2 = E_{00}\otimes e_1 + E_{10}\otimes e_0$, direct evaluation yields diagonal $B_1 = \mathrm{diag}(\frac{r}{2}, 2g)$ and
+\[
+  B_2 = \begin{pmatrix} \frac{r(3-2r)}{4} & \frac{r(1-r)}{2} \\ \frac{r(1-r)}{2} & 4g^2 + 2gr + \frac{r(1-r)}{2} \end{pmatrix}.
+\]
+Congruence by $B_1^{-1/2}$ produces \eqref{eq:M_gad}. To verify that the two $1\times 1$ blocks ($4g + \frac{1}{2}$) never beat $\min_{r\in\{p,1-p\}}\lambda_{\min}(M_{\GAD}(r,g))$, pick $r = \max(p, 1-p) \ge \frac{1}{2}$ (so $1 - r \le \frac{1}{2}$). If $4g \ge 1 - r$, then $\lambda_{\min}(M_{\GAD}(r,g)) \le (M_{\GAD})_{11} = \frac{3-2r}{2} \le 1$; more sharply, at $\kappa_0 := \frac{1}{2} + 2g < \frac{1}{2} + 4g$ one has $\det(M_{\GAD}(r,g) - \kappa_0 I_2) = r(\frac{1-r}{2} - 2g) \le 0$, so $\lambda_{\min}(M_{\GAD}(r,g)) \le \kappa_0 < 4g + \frac{1}{2}$. Conversely, if $4g < 1 - r$ (which implies $4g < 1 + r$), then $\det(M_{\GAD}(r,g) - (4g + \frac{1}{2}) I_2) = -2g(1 + r - 4g) < 0$, so again $\lambda_{\min}(M_{\GAD}(r,g)) < 4g + \frac{1}{2}$. Thus the $1\times 1$ blocks are strictly dominated for \emph{all} $p \in [0, 1]$ and $g > 0$.
+
+Part~(b) follows directly from \eqref{eq:gad_det_diff} and the exact factorization at $g = \frac{1}{4}$ (Lean~4 Theorems~4 and~6). For part~(c), letting $g \to 0^+$ (or taking the exact Schur complement on $u_2 \in \ker B_1$ at $g = 0$) gives $\frac{3-2r}{2} - \frac{(1-r)^2 r / (4g)}{r(1-r)/(4g)} = \frac{3-2r}{2} - (1-r) = \frac{1}{2}$ for all $p \in (0, 1)$ (and direct $g = 0$ evaluation at $p \in \{0, 1\}$ likewise yields $\frac{1}{2}$). At $p = 0$ (or $p = 1$) with $g > 0$, the block $r = 1$ becomes diagonal $\mathrm{diag}(\frac{1}{2}, 2g + 1)$ (giving $\frac{1}{2}$), whereas the block $r = 0$ has $B_1 = \mathrm{diag}(0, 2g)$ and $B_2 = \mathrm{diag}(0, 4g^2)$, yielding the single finite eigenvalue $4g^2/(2g) = 2g$; taking the minimum gives $\min(\frac{1}{2}, 2g)$ for all $g > 0$ (Lean~4 Theorem~5; Suite~2b).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_qubit_gad_and_spin_j_thermal.pdf}
+\caption{(a)~Exact thermal qubit GAD $+ g\sigma_z + \frac{\omega}{2}\sigma_z$ curvature (Theorem~\ref{thm:qubit_gad}), highlighting the exact isospectral crossing at $g = \frac{1}{4}$ ($\kappa = \frac{1}{2} + p(1-p) \in \Q$), the non-monotonic weak-dephasing dip for $0 < g < \frac{1}{4}$, and the zero-temperature piecewise law $\min(\frac{1}{2}, 2g)$ with discontinuous jump to $\frac{1}{2}$ at $g = 0$. (b)~Thermal spin-$j$ ladder $+ g J_z + \omega J_z$ curvature (Theorem~\ref{thm:spin_j_ladder}): finite thermal imbalance $p = \frac{3}{10}$ erases the infinite-temperature Berger boson--fermion dichotomy ($p = \frac{1}{2}$) via the exact linear branch $\frac{1}{2} - \frac{1}{4g} - (j + \frac{1}{2})|1 - 2p|$ (dots: exact $\Q(i)$ global PSD certifications).}
+\label{fig:fig1}
+\end{figure}
+
+\section{Exact Thermal Spin-$j$ Ladder Law and Erasure of Boson--Fermion Parity}
+\label{sec:spin_j}
+
+Generalizing \eqref{eq:qubit_gad} to arbitrary spin $j \in \frac{1}{2}\Z_{\ge 1}$ (dimension $d = 2j + 1$), consider the thermal $\su(2)$ ladder generator with dephasing $g \ge 0$ and Bohr drift $\omega \in \R$:
+\begin{equation}
+\label{eq:spin_j_gen}
+  L_1 = \sqrt{p}\, J_+, \qquad L_2 = \sqrt{1-p}\, J_-, \qquad L_3 = \sqrt{g}\, J_z, \qquad H = \omega J_z,
+\end{equation}
+where $[J_+, J_-] = 2 J_z$, $[J_z, J_\pm] = \pm J_\pm$, and $J_+^* = J_-$. At infinite temperature ($p = \frac{1}{2}$), $\mathcal{L}_{j,g,\frac{1}{2},\omega}$ coincides with the Berger-sphere Lindbladian of \cite{ErikssonC14}, which exhibits a boson--fermion spin-parity dichotomy for $g > 1$ ($\kappa = \frac{1}{4g}$ for integer $j \ge 1$ versus strict fermionic excess for half-integer $j \ge \frac{3}{2}$). Breaking infinite temperature ($p \neq \frac{1}{2}$) dramatically alters this phase diagram:
+
+\begin{theorem}[Universal All-$j \ge 1$ Thermal Spin-Ladder Curvature Law]
+\label{thm:spin_j_ladder}
+Let $j \in \frac{1}{2}\Z_{\ge 2}$ (i.e.\ $j \ge 1$, $d = 2j + 1 \ge 3$), $p \in [0, 1]$, and $\omega \in \R$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Collapse without dephasing ($g = 0$):} For every $j \ge 1$ and $p \in (0, 1)$, $[K, J_\pm] \notin \mathcal{S}_2(\{J_+, J_-\})$, so $\kappa_{\BE}^{\cb}(\mathcal{L}_{j, 0, p, \omega}) = -\infty$ (contrasting with $\kappa = \frac{1}{2}$ at $j = \frac{1}{2}$).
+  \item \emph{Universal analytic upper bound for all $j \ge 1$ and $g > 0$:} For every $g > 0$, $p \in [0, 1]$, and $\omega \in \R$,
+  \begin{equation}
+  \label{eq:spin_j_bound}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{j, g, p, \omega}\bigr)
+    \;\le\; \frac{1}{2} - \frac{1}{4g} - \left(j + \frac{1}{2}\right)|1 - 2p|.
+  \end{equation}
+  In particular, for every $g > 1$ and every $j \ge 1$, once $|1 - 2p| > \frac{g - 1}{g(2j + 1)}$ (Lean~4 Theorem~8), the linear thermal branch \eqref{eq:spin_j_bound} drops strictly below the infinite-temperature bosonic Berger branch $\frac{1}{4g}$, erasing the Berger boson--fermion parity dichotomy.
+  \item \emph{Exact global attainment:} Full $U(1)$-sector $\Q(i)$ verification (Suite~3c) certifies that equality holds globally in \eqref{eq:spin_j_bound} on $j = 1$ ($27\times 27$) and $j = \frac{3}{2}$ ($64\times 64$) for $g \in \{\frac{1}{2}, 1, 2\}$ at $p = \frac{3}{10}$ (and arbitrary Bohr drift $\omega = \frac{7}{3}$), while Suite~3b confirms exact attainment of \eqref{eq:spin_j_bound} by our explicit 3-term witness across all $j \in \{1, \frac{3}{2}, 2, \frac{5}{2}, 3\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:bohr_rwa}, $\omega$ cancels identically. Let $q := 1 - p$. Since $J_- J_+ = J^2 - J_z^2 - J_z$ and $J_+ J_- = J^2 - J_z^2 + J_z$ with $J^2 = j(j+1)I_d$, the effective Hamiltonian at $H = 0$ is
+\[
+  K = \frac{1}{2}(p J_- J_+ + q J_+ J_- + g J_z^2)
+    = \frac{1}{2} j(j+1) I_d + \frac{g - 1}{2} J_z^2 + \frac{q - p}{2} J_z.
+\]
+Using $[J_z^2, J_-] = -2 J_- J_z + J_-$, we obtain
+\begin{equation}
+\label{eq:K_Jm_comm}
+  \bigl[K, J_-\bigr] = -(g - 1) J_- J_z + \frac{g - 1 - (q - p)}{2} J_-.
+\end{equation}
+(a) At $g = 0$, $[K, J_-] = J_- J_z - \frac{1 + q - p}{2} J_-$. For $j \ge 1$, the first subdiagonal of $M_{2j+1}(\C)$ has dimension $2j \ge 2$, and the matrices $J_-$ and $J_- J_z$ are linearly independent; because $\mathcal{S}_2(\{J_+, J_-\})$ contains only $J_-$ on the first subdiagonal (products $J_\pm^2$ lie on the second sub/superdiagonal, while $J_+ J_-, J_- J_+$ are diagonal), $[K, J_-] \notin \mathcal{S}_2(\{J_+, J_-\})$, proving $\kappa_{\BE}^{\cb} = -\infty$ by Theorem~\ref{thm:gksl_closure}.
+
+(b) For $g > 0$, we construct an explicit 3-term witness $z \in \mathcal{V}_d$ supported on the highest-weight states $|0\rangle = |j\rangle$ ($J_+|0\rangle = 0$) and $|1\rangle = |j - 1\rangle$. Because $2j \ge 2$, $\{J_-, J_- J_z\}$ is linearly independent on the first subdiagonal, so for any real parameter $\alpha = j + t$ there exists a linear map $\Phi_z : M_d(\C) \to \C^d$ (explicitly realized in the weighted rational basis $f_k = (\prod_{r=1}^k \sqrt{a_r})|k\rangle$, $a_r = r(2j-r+1)$, by the 3-term tensor $Z = (1 + t) E_{01}\otimes f_0 - t E_{02}\otimes f_1 + 2 E_{12}\otimes f_0$!) satisfying
+\[
+  \Phi_z(I) = \Phi_z(J_z) = \Phi_z(J_+) = \Phi_z(J_+ J_-) = \Phi_z(J_- J_+) = 0,
+  \qquad
+  \Phi_z(J_-) = |0\rangle, \qquad \Phi_z(J_- J_z) = (j + t)|0\rangle, \qquad \Phi_z(J_-^2) = 2 J_-|0\rangle.
+\]
+Then $D_+(z) = D_z(z) = 0$ and $D_-(z) = -\sqrt{q}|0\rangle$, giving $Q_1(z) = \frac{q}{2}$. Moreover, every Hessian entry $H_{ba}(z)$ vanishes identically except $H_{z-}(z) = \sqrt{gq}\,t\,|0\rangle$ and $H_{-z}(z) = \sqrt{gq}(t - 1)|0\rangle$ (since $[J_z, J_-] = -J_-$), so the Hessian norm squared is $gq(t^2 + (t-1)^2)$.
+
+Now evaluate $[\mathcal{L}, \partial_-](z)$ via Lemma~\ref{lem:master_id}(c) and \eqref{eq:K_Jm_comm}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item First term $-\sqrt{q}\Phi_z([K, J_-]) = \sqrt{q}\bigl((g-1)(j+t) - \frac{g-1-(q-p)}{2}\bigr)|0\rangle$;
+  \item Second term $\sqrt{g} J_z (\sqrt{gq}\, D_-(z)/\sqrt{q}) = -g j \sqrt{q}|0\rangle$ (only $b = z$ contributes);
+  \item Third term $-q[J_+, J_-] D_-(z) = -2q J_z (-\sqrt{q}|0\rangle) = +2q j \sqrt{q}|0\rangle$ (only $b = -$ contributes).
+\end{itemize}
+Adding the Hessian and cross term $2\operatorname{Re}\langle D_-(z), [\mathcal{L}, \partial_-](z)\rangle$ yields an exact cancellation $-2gj + 2gj = 0$:
+\begin{align*}
+  \frac{4 Q_2(z)}{q}
+  &= g\bigl(t^2 + (t-1)^2\bigr) - 2\left((g-1)(j+t) - \frac{g-1-(q-p)}{2} - gj + 2qj\right) \\
+  &= 2g t^2 - 2(2g - 1) t + (2g - 1) - (2j + 1)(q - p) \\
+  &= 2g\left(t - \frac{2g - 1}{2g}\right)^2 + 1 - \frac{1}{2g} - (2j + 1)(q - p)
+\end{align*}
+(verified symbolically for all $(j, g, p, q, t)$ in Lean~4 Theorem~7). Setting $t = \frac{2g-1}{2g}$ and dividing by $4 Q_1(z)/q = 2$ gives $Q_2(z)/Q_1(z) = \frac{1}{2} - \frac{1}{4g} - (j + \frac{1}{2})(q - p)$. Applying the symmetric lowest-weight witness at $|-j\rangle$ swaps $p \leftrightarrow q$, establishing \eqref{eq:spin_j_bound} for all $p \in [0, 1]$.
+\end{proof}
+
+\section{Universal Davies Edge-Curvature Formula, Low-Temperature Cascade Obstruction, and the Thermal Connectivity Paradox}
+\label{sec:davies_paradox}
+
+Let $W = (w_{ij})_{0 \le i,j < d}$ ($w_{ij} \ge 0$, $w_{ii} = 0$) be any nonnegative transition-rate matrix on $d$ energy levels $E_0 < E_1 < \dots < E_{d-1}$, defining the diagonal-basis Davies generator
+\begin{equation}
+\label{eq:davies_gen}
+  \mathcal{L}_W(X)
+  := \sum_{i \neq j} w_{ij}\left(E_{ji} X E_{ij} - \frac{1}{2}\{E_{jj}, X\}\right)
+  \qquad (L_{ij} = \sqrt{w_{ij}}\, E_{ij},\; H = \sum_k E_k E_{kk}),
+\end{equation}
+whose Bohr drift $H$ cancels identically from $\Gamma_2^{\cb}$ by Corollary~\ref{cor:bohr_rwa}. Denote the total exit rate from level $k$ by $R_k := \sum_{l \neq k} w_{lk}$.
+
+\begin{theorem}[Universal Davies Edge-Curvature Formula]
+\label{thm:davies_edge}
+For any Davies generator \eqref{eq:davies_gen} and any triple of distinct levels $(a, b, c)$ with $w_{bc} > 0$, the single basis tensor $Z_{abc} := E_{ab}\otimes e_c \in \mathcal{V}_d$ spans a $1$-dimensional invariant sector under the diagonal torus $U(1)^d$, with $Q_1(Z_{abc}) = \frac{1}{2} w_{bc} > 0$ and exact generalized eigenvalue
+\begin{equation}
+\label{eq:davies_edge_formula}
+  \kappa_{(a,b,c)}(\mathcal{L}_W)
+  \;=\; \frac{2 R_a + R_b - R_c}{2} \;+\; \frac{1}{2 w_{bc}} \sum_{k \notin \{b, c\}} w_{kc}\, w_{bk}.
+\end{equation}
+In particular, $\kappa_{\BE}^{\cb}(\mathcal{L}_W) \le \kappa_{(a,b,c)}(\mathcal{L}_W)$ for every distinct triple $(a, b, c)$ with $w_{bc} > 0$.
+\end{theorem}
+
+\begin{proof}
+Because $a \neq b$, $\mathcal{L}_W(E_{ab}) = -\frac{1}{2}(R_a + R_b) E_{ab}$, and direct evaluation of Lemma~\ref{lem:master_id}(a) gives the diagonal matrix
+\[
+  \Gamma(E_{ab}, E_{ab}) = \frac{1}{2}\left(R_a E_{bb} + \sum_{j \neq b} w_{bj} E_{jj}\right).
+\]
+Hence $Q_1(Z_{abc}) = \Gamma(E_{ab}, E_{ab})_{cc} = \frac{1}{2} w_{bc}$ (since $c \neq b$), and
+\[
+  \mathcal{L}_W\bigl(\Gamma(E_{ab}, E_{ab})\bigr)_{cc}
+  = \sum_{k \neq c} w_{kc}\bigl(\Gamma_{kk} - \Gamma_{cc}\bigr)
+  = \frac{1}{2}\left(w_{bc}(R_a - w_{bc}) + \sum_{k \notin \{b, c\}} w_{kc}(w_{bk} - w_{bc})\right).
+\]
+Adding $(R_a + R_b)\Gamma_{cc} = \frac{1}{2}(R_a + R_b) w_{bc}$ and using $w_{bc} + \sum_{k \notin \{b,c\}} w_{kc} = R_c$ yields
+\[
+  2 Q_2(Z_{abc}) = \frac{1}{2} w_{bc}(2 R_a + R_b - R_c) + \frac{1}{2}\sum_{k \notin \{b, c\}} w_{kc} w_{bk}.
+\]
+Dividing by $2 Q_1(Z_{abc}) = w_{bc}$ gives \eqref{eq:davies_edge_formula}.
+\end{proof}
+
+\begin{corollary}[Low-Temperature Cascade Obstruction for All $d \ge 3$]
+\label{cor:cascade}
+Let $G = (\{0, 1, \dots, d-1\}, E)$ be any undirected graph on $d \ge 3$ strictly ordered energy levels $E_0 < E_1 < \dots < E_{d-1}$, equipped with thermal Glauber transition rates $w_{ij}(\beta) = \frac{1}{1 + e^{\beta(E_i - E_j)}}$ for $(i, j) \in E$. Define the downward degree $\degd(k) := |\{i < k : (i, k) \in E\}|$. Then
+\begin{equation}
+\label{eq:cascade_bound}
+  \limsup_{\beta \to \infty} \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_G^{\Gl}(\beta)\bigr)
+  \;\le\; \min_{\substack{0 < b < c \\ (b, c) \in E}} \frac{\degd(b) - \degd(c) + \#\{k : b < k < c,\; (b,k),(k,c)\in E\}}{2}.
+\end{equation}
+In particular, \emph{every} graph $G$ containing the triangle $(0, 1, 2)$—including the complete graph $K_d$ for every $d \ge 3$—satisfies $\degd(1) = 1$, $\degd(2) \ge 2$ with no intermediate level $1 < k < 2$, and therefore
+\[
+  \limsup_{\beta \to \infty} \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_G^{\Gl}(\beta)\bigr) \;\le\; -\frac{1}{2}
+\]
+(Lean~4 Theorem~11), forcing a finite-temperature sign change to strictly negative curvature for all $\beta > \beta_c(G)$. For $K_3$ with equispaced energies $E = (0, 1, 2)$ and $x := e^{-\beta}$, \eqref{eq:davies_edge_formula} at $(a, b, c) = (0, 1, 2)$ yields
+\begin{equation}
+\label{eq:k3_glauber_exact}
+  \kappa_{(0,1,2)}\bigl(\mathcal{L}_{K_3}^{\Gl}(\beta)\bigr)
+  \;=\; \frac{5x^3 + 3x^2 + 3x - 1}{2(x + 1)(x^2 + 1)},
+\end{equation}
+which crosses zero uniquely at $x_c^{\Gl} \in (\frac{6}{25}, \frac{1}{4})$ (Lean~4 Theorem~9; $x_c^{\Gl} \approx 0.2471161$, $\beta_c^{\Gl} = -\ln x_c^{\Gl} \approx 1.3978969$) and is certified as the exact global minimum on $\mathcal{V}_3$ for $x \le \frac{1}{4}$ in Suite~4b.
+\end{corollary}
+
+\begin{proof}
+As $\beta \to \infty$, $w_{ij}(\beta) \to \mathbf{1}_{i < j}$ for $(i, j) \in E$, so $R_0 \to 0$, $R_k \to \degd(k)$, and for $0 < b < c$ with $(b, c) \in E$ we have $w_{bc} \to 1$ and $w_{kc} w_{bk} \to \mathbf{1}_{b < k < c}$ whenever $(b, k), (k, c) \in E$. Taking $a = 0$ in \eqref{eq:davies_edge_formula} gives \eqref{eq:cascade_bound}. Substituting $w_{01} = w_{12} = \frac{1}{1+x}$, $w_{10} = w_{21} = \frac{x}{1+x}$, $w_{02} = \frac{1}{1+x^2}$, $w_{20} = \frac{x^2}{1+x^2}$ into \eqref{eq:davies_edge_formula} yields \eqref{eq:k3_glauber_exact}.
+\end{proof}
+
+By contrast, on the nearest-neighbor chain $P_d$ ($0 \leftrightarrow 1 \leftrightarrow \dots \leftrightarrow d-1$), every excited level $k \ge 1$ has $\degd(k) = 1$, so the cascade obstruction \eqref{eq:cascade_bound} vanishes identically! For $P_3$ we prove exact strict positivity at \emph{every} finite temperature:
+
+\begin{theorem}[Exact Thermal Connectivity Paradox on $P_3$ vs.\ $K_3$]
+\label{thm:p3_paradox}
+Let $\mathcal{L}_{P_3}(a, b)$ be the nearest-neighbor Davies generator on $P_3$ ($0 \leftrightarrow 1 \leftrightarrow 2$) with downward rates $w_{01} = w_{12} = a > 0$ and upward rates $w_{10} = w_{21} = b > 0$. Then for \emph{every} $a, b > 0$,
+\begin{equation}
+\label{eq:p3_exact}
+  \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{P_3}(a, b)\bigr) \;=\; \frac{3}{10}\,\min(a, b) \;>\; 0.
+\end{equation}
+In particular, for equispaced Glauber rates ($a = \frac{1}{1+e^{-\beta}}, b = \frac{e^{-\beta}}{1+e^{-\beta}}$),
+\[
+  \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{P_3}^{\Gl}(\beta)\bigr)
+  \;=\; \frac{3}{10}\,\frac{e^{-\beta}}{1 + e^{-\beta}} \;>\; 0 \qquad \forall\, \beta \in [0, \infty),
+\]
+whereas adding the single direct edge $0 \leftrightarrow 2$ ($P_3 \to K_3$, strictly increasing the spectral gap) collapses $\kappa_{\BE}^{\cb}$ to strictly negative values for all $\beta > \beta_c^{\Gl} \approx 1.3979$ (and $\to -\frac{1}{2}$ as $\beta \to \infty$).
+\end{theorem}
+
+\begin{proof}
+Under the diagonal $U(1)^3$ torus, $\mathcal{V}_3$ ($27$ dimensions) splits orthogonally into: (i)~four $1\times 1$ sectors in $\ker(Q_1)\cap\ker(Q_2)$ (precisely the $4$ off-diagonal triples $(a, b, s)$ with $w_{bs} = 0$, namely $(0,2,0), (1,2,0), (1,0,2), (2,0,2)$); (ii)~eight active $1\times 1$ edge sectors whose exact eigenvalues from Theorem~\ref{thm:davies_edge} are $\frac{a}{2}, \frac{b}{2}, \frac{a+2b}{2}, \frac{2a+b}{2}, \frac{3a}{2}, \frac{3b}{2}$ (all $\ge \frac{1}{2}\min(a, b) > \frac{3}{10}\min(a,b)$); and (iii)~three $5$-dimensional weight-$e_k$ blocks ($k = 0, 1, 2$), each containing $I_3 \otimes e_k \in \ker(Q_1)\cap\ker(Q_2)$ (derived explicitly in Appendix~\ref{app:davies_blocks}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item Weight $e_0$: $3$-dimensional pure $\ker(Q_1)$ with $Q_2 > 0$, $1$-dimensional positive $Q_1$ ($\frac{b}{2}$), exact Schur complement $S = \frac{3ab}{20}$, giving exact eigenvalue $\kappa = \frac{3a}{10}$;
+  \item Weight $e_2$: symmetric under $a \leftrightarrow b$, giving exact eigenvalue $\kappa = \frac{3b}{10}$;
+  \item Weight $e_1$: $2$-dimensional pure $\ker(Q_1)$ with $Q_2 > 0$, $2$-dimensional positive $Q_1$, exact Schur characteristic polynomial $20\kappa^2 - 14(a+b)\kappa + (2a^2 + 5ab + 2b^2) = 0$.
+\end{itemize}
+Assuming $a \ge b > 0$ by symmetry, Lean~4 Theorem~10 verifies that at $\kappa = \frac{3b}{10}$ this quadratic equals $\frac{2}{5}(5a^2 + 2ab - b^2) > 0$, while its vertex $\frac{7(a+b)}{20} > \frac{3b}{10}$. Thus both roots of the weight-$e_1$ block strictly exceed $\frac{3b}{10}$, establishing \eqref{eq:p3_exact} for all $a, b > 0$.
+\end{proof}
+
+Suite~4c of \texttt{verify\_zero\_float.py} confirms that this Connectivity Paradox persists in $d = 4$: at $x = e^{-\beta} = \frac{1}{10}$, full $64\times 64$ exact $\Q$ certification proves $\kappa_{\BE}^{\cb}(\mathcal{L}_{P_4}^{\Gl}) \ge \frac{1}{500} > 0$, whereas $\kappa_{\BE}^{\cb}(\mathcal{L}_{K_4}^{\Gl}) \le \kappa_{(0,1,2)} < -\frac{1}{4}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_connectivity_paradox_and_heat_bath_singularity.pdf}
+\caption{(a)~Thermal Connectivity Paradox on equispaced $d=3$ Gibbs states ($E=(0,1,2)$): nearest-neighbor Glauber $P_3$ stays strictly positive $\frac{3}{10}\frac{e^{-\beta}}{1+e^{-\beta}} > 0$ for all $\beta \ge 0$ (Theorem~\ref{thm:p3_paradox}), while adding edge $0\leftrightarrow 2$ ($K_3$ Glauber, $\beta_c^{\Gl} \approx 1.398$) and $K_3$ Heat-Bath ($\beta_c^{\HB} \approx 1.336$) cross zero and approach $-\frac{1}{2}$. (b)~Directional essential singularity of qutrit Heat-Bath at zero temperature $p_0 \to 1$ (Theorem~\ref{thm:heat_bath_singularity}): directional limits sweep $[-\frac{1}{2}, -\frac{1}{10}]$ as $r = p_1/p_2$ varies, jumping discontinuously by $+1$ to $+\frac{1}{2}$ at exact $p = (1, 0, 0)$.}
+\label{fig:fig2}
+\end{figure}
+
+\section{Exact Rational Qutrit Heat-Bath Law and Zero-Temperature Directional Essential Singularity}
+\label{sec:heat_bath}
+
+Finally, consider the qutrit ($d = 3$) Heat-Bath Davies generator with arbitrary positive target populations $p = (p_0, p_1, p_2)$ ($p_0 \ge p_1 \ge p_2 > 0$, $p_0 + p_1 + p_2 = 1$), defined by $w_{ij} = p_i$ for all $i \neq j$. Remarkably, its $27\times 27$ complete Bakry--\'Emery curvature admits a \emph{purely rational} exact closed form across the entire probability simplex:
+
+\begin{theorem}[Exact Rational Qutrit Heat-Bath Law \& Directional Essential Singularity]
+\label{thm:heat_bath_singularity}
+For every $p_0 \ge p_1 \ge p_2 > 0$ with $p_0 + p_1 + p_2 = 1$, define
+\begin{align}
+  N_{\HB}(a, b, c) &:= -a^3(b^2 - bc + c^2) + a^2(b^3 + 5b^2 c + 5b c^2 + c^3) + 3abc(b^2 + 3bc + c^2) + b^2 c^2(b + c), \nonumber\\
+  D_{\HB}(a, b, c) &:= (ab + ac + bc)^2 + abc(a + b + c). \label{eq:hb_rational}
+\end{align}
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact global rational curvature:} Across the entire positive simplex $p_0 \ge p_1 \ge p_2 > 0$,
+  \begin{equation}
+  \label{eq:hb_exact}
+    \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{\HB}(p_0, p_1, p_2)\bigr)
+    \;=\; \kappa_0(p_0, p_1, p_2) \;:=\; \frac{N_{\HB}(p_0, p_1, p_2)}{2\, D_{\HB}(p_0, p_1, p_2)},
+  \end{equation}
+  specializing to $\frac{7}{18}$ at $(\frac{1}{3},\frac{1}{3},\frac{1}{3})$, $\frac{3}{11}$ at $(\frac{1}{2},\frac{1}{4},\frac{1}{4})$, and $\frac{1}{5}$ at $(\frac{3}{5},\frac{1}{5},\frac{1}{5})$.
+  \item \emph{Exact Gibbs sign-change transition:} For $p \propto (1, x, x^2)$ ($x = e^{-\beta}$), the numerator factors as $N_{\HB}(1, x, x^2) = x^2(x+1)(x^5 + 3x^4 + 7x^3 + x^2 + 3x - 1)$, yielding a unique sign change at $x_c^{\HB} \in (\frac{13}{50}, \frac{27}{100})$ (Lean~4 Theorem~14; $x_c^{\HB} \approx 0.2627853$, $\beta_c^{\HB} \approx 1.3364179$).
+  \item \emph{Zero-temperature directional essential singularity and $+1$ discontinuous jump:} Approaching the pure ground state $(1, 0, 0)$ along any ray of fixed excited-population ratio $r := p_1 / p_2 \in (0, \infty)$ yields the direction-dependent limit
+  \begin{equation}
+  \label{eq:hb_essential_sing}
+    \lim_{\substack{p_0 \to 1 \\ p_1/p_2 = r}} \kappa_{\BE}^{\cb}\bigl(\mathcal{L}_{\HB}(p_0, p_1, p_2)\bigr)
+    \;=\; -\frac{r^2 - r + 1}{2(r^2 + 3r + 1)} \;\in\; \left(-\frac{1}{2},\; -\frac{1}{10}\right]
+  \end{equation}
+  (attaining $-\frac{1}{10}$ uniquely at $r = 1$ and infimum $-\frac{1}{2}$ along Gibbs rays $r = e^\beta \to \infty$, Lean~4 Theorem~15). By contrast, at the exact zero-temperature point $p = (1, 0, 0)$ (where the jumps $L_{1j}, L_{2j}$ vanish identically), $\kappa_{\BE}^{\cb}(\mathcal{L}_{\HB}(1, 0, 0)) = +\frac{1}{2}$ (Suite~5b), exhibiting a discontinuous jump of $+1$ at $T = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under $U(1)^3$, $\mathcal{V}_3$ splits into twelve $1\times 1$ edge sectors—whose eigenvalues from Theorem~\ref{thm:davies_edge} are $\frac{p_0 + p_1 + 3p_2}{2}, \frac{p_0 + 3p_1 + p_2}{2}, \frac{3p_0 + p_1 + p_2}{2}$ (each with multiplicity $4$)—and three $5\times 5$ weight-$e_k$ blocks ($k = 0, 1, 2$). As detailed in Appendix~\ref{app:davies_blocks}, each $5\times 5$ block eliminates $I_3 \otimes e_k \in \ker(Q_1)\cap\ker(Q_2)$ and takes a $2\times 2$ Schur complement over its pure $\ker(Q_1)$ subspace, yielding a $2\times 2$ generalized eigenproblem whose determinant factors \emph{linearly} into
+\[
+  \det\bigl(S^{(k)} - \kappa B_{1,\mathrm{pp}}^{(k)}\bigr)
+  \;\propto\; \bigl(3(p_0 + p_1 + p_2) - 2\kappa\bigr)\,\bigl(N_{\HB}(p_k, p_{k'}, p_{k''}) - 2\kappa\, D_{\HB}(p_0, p_1, p_2)\bigr).
+\]
+Thus the three $5\times 5$ blocks produce the eigenvalues $\frac{3}{2}$ and $\kappa_k := N_{\HB}(p_k, p_{k'}, p_{k''}) / (2 D_{\HB})$. Introducing the strictly positive symmetric-in-$(p_0, p_1)$ polynomial
+\[
+  S_{\HB}(p_0, p_1, p_2) := p_0^2 p_1^2 + p_0^2 p_1 p_2 + p_0^2 p_2^2 + p_0 p_1^2 p_2 + 3 p_0 p_1 p_2^2 + p_1^2 p_2^2 > 0,
+\]
+two exact algebraic identities (formalized for all $p_0, p_1, p_2 > 0$ in Lean~4 Theorems~12 and~13) hold simultaneously:
+\begin{align*}
+  N_{\HB}(p_1, p_0, p_2) - N_{\HB}(p_0, p_1, p_2) &= 2(p_0 - p_1)\, S_{\HB}(p_0, p_1, p_2) \ge 0, \\
+  (p_0 + p_1 + 3p_2)\, D_{\HB}(p_0, p_1, p_2) - N_{\HB}(p_0, p_1, p_2) &= 2(p_0 + p_2)\, S_{\HB}(p_0, p_1, p_2) > 0.
+\end{align*}
+Since $\frac{p_0 + p_1 + 3p_2}{2} < \frac{3}{2}$, these identities immediately imply $\kappa_0 \le \kappa_1 \le \kappa_2 < \frac{p_0+p_1+3p_2}{2} < \frac{3}{2}$, proving (a) globally. Parts~(b) and~(c) follow by substituting $(1, x, x^2)$ and $(1 - \varepsilon, \frac{r}{1+r}\varepsilon, \frac{1}{1+r}\varepsilon)$ as $\varepsilon \to 0^+$ (retaining the leading $O(\varepsilon^2)$ terms in both $N_{\HB}$ and $2 D_{\HB}$), while at exact $p = (1, 0, 0)$ only $L_{01} = E_{01}, L_{02} = E_{02}$ remain, for which every active block collapses to $\kappa \ge \frac{1}{2}$ with exact attainment $\frac{1}{2}$ (Suite~5b).
+\end{proof}
+
+\section{Dual Machine Verification and Open Problems}
+\label{sec:verification}
+
+All algebraic identities, SOS inequalities, and exact finite-dimensional certificates in this paper are backed by two independent verification layers in the companion MIT repository (\url{https://github.com/lluiseriksson/gksl-closure-healing-thermal-ricci}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Layer 1 (Lean~4.36.0, \texttt{Init}-only):} \path{lean/GKSLClosureThermalRicci.lean} compiles cleanly under \texttt{lean -DwarningAsError=true} with zero Mathlib imports, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms, proving 15 substantive all-parameter theorems spanning Sections~\ref{sec:closure}--\ref{sec:heat_bath} (Table~\ref{tab:verification_boundary}).
+  \item \textbf{Layer 2 (Zero-float $\Q(i)$ verification):} \path{verify/verify_zero_float.py} (audited \path{ZERO_FLOAT_AST_CLEAN}, standard library only) executes 5 exact rational suites over $\Q(i)$ (including weighted rational spin-$j$ metric $D$ with zero square roots, full $27^2$ and $64^2$ Sylvester $LDL^\dagger$ PSD certifications, and exact RREF attaining nullvectors), producing \path{verify/c16_exact_certificate.json} with deterministic digest
+  \begin{center}
+    \scriptsize\texttt{master\_sha256: d49c0da02e7399a0eee7510abdd295a33ed8255135d65afbf1ebbc0853aa84df}
+  \end{center}
+\end{enumerate}
+
+\paragraph{Open Problems.}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Positive coherent Hamiltonian healing:} Corollary~\ref{cor:healing} shows that adding $+H_{\mathrm{heal}}$ can heal $\kappa = -\infty$ to finite negative curvature. Does there exist a finite-dimensional dissipator with $\kappa_{\BE}^{\cb}(\mathcal{L}_0) = -\infty$ and a coherent Hamiltonian $H = H^*$ such that $\kappa_{\BE}^{\cb}(\mathcal{L}_H) > 0$ strictly?
+  \item \emph{All-$d$ Connectivity Paradox for nearest-neighbor chains $P_d$:} Theorem~\ref{thm:p3_paradox} proves $\kappa_{\BE}^{\cb}(\mathcal{L}_{P_3}^{\Gl}(\beta)) = \frac{3}{10}\frac{e^{-\beta}}{1+e^{-\beta}} > 0$ for all $\beta \ge 0$, and Suite~4c certifies strict positivity for $P_4$ at $x = \frac{1}{10}$. Does $\kappa_{\BE}^{\cb}(\mathcal{L}_{P_d}^{\Gl}(\beta)) > 0$ hold for \emph{every} $d \ge 3$ and \emph{every} $\beta \in [0, \infty)$?
+  \item \emph{Non-Hermitian Kubo--Ando entropic lifting:} Do the Bohr--RWA invariance (Corollary~\ref{cor:bohr_rwa}) and the Thermal Connectivity Paradox ($P_3$ vs.\ $K_3$) persist verbatim for Carlen--Maas / Wirth--Zhang entropic Ricci curvature $\kappa_{\mathrm{CM}}^{\cb}$ with respect to the Gibbs state $\sigma_\beta$, or does KMS-weighted logarithmic transport regularize the zero-temperature essential singularity of Theorem~\ref{thm:heat_bath_singularity}?
+\end{enumerate}
+
+\appendix
+\section{Explicit \texorpdfstring{$U(1)^3$}{U(1)^3} Block Structure for \texorpdfstring{$P_3$}{P3} and Qutrit Heat-Bath (Theorems~\ref{thm:p3_paradox} and~\ref{thm:heat_bath_singularity})}
+\label{app:davies_blocks}
+
+For any diagonal-basis Davies generator \eqref{eq:davies_gen} on $d = 3$, the $27$ basis tensors $E_{ab}\otimes e_s \in \mathcal{V}_3$ carry $U(1)^3$ weights $e_a - e_b + e_s$, decomposing orthogonally into:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Twelve $1$-dimensional off-diagonal blocks $E_{ab}\otimes e_s$ ($a \neq b$, $s \neq b$): six have triple-distinct weights $e_a - e_b + e_c$ (note that although $e_a - e_b + e_c = e_c - e_b + e_a$ is shared by $E_{ab}\otimes e_c$ and $E_{cb}\otimes e_a$, direct expansion gives $\Gamma(E_{ab}, E_{cb}) = 0$ identically as a matrix for all $a \neq c$ since every jump $L_{ij} = \sqrt{w_{ij}} E_{ij}$ maps distinct columns to distinct rows, so the $2$-dimensional weight space splits orthogonally into two $1$-dimensional blocks!) and six have doubled weights $2e_a - e_b$ ($s = a \neq b$). Each block has $Q_1 = \frac{1}{2} w_{bs}$ and obeys Theorem~\ref{thm:davies_edge} whenever $w_{bs} > 0$ (and lies in $\ker(Q_1)\cap\ker(Q_2)$ whenever $w_{bs} = 0$, which occurs for $4$ blocks in $P_3$ since $w_{02} = w_{20} = 0$: $(0,2,0), (2,0,2), (1,0,2), (1,2,0)$).
+  \item Three $5$-dimensional weight-$e_k$ blocks ($k = 0, 1, 2$), spanned by $\{E_{kk}\otimes e_k\} \cup \{E_{kj}\otimes e_j,\, E_{jj}\otimes e_k\}_{j \neq k}$ (total dimension check: $12 + 3 \times 5 = 27$).
+\end{itemize}
+
+\paragraph{Weight-$e_k$ Schur complements in $P_3(a, b)$ (Theorem~\ref{thm:p3_paradox}).}
+In the $5$-dimensional weight-$e_0$ block $\spanop\{E_{00}\otimes e_0, E_{01}\otimes e_1, E_{02}\otimes e_2, E_{11}\otimes e_0, E_{22}\otimes e_0\}$, $I_3 \otimes e_0 \in \ker(Q_1)\cap\ker(Q_2)$, while $E_{01}\otimes e_1 - E_{00}\otimes e_0$, $E_{02}\otimes e_2 - E_{00}\otimes e_0$, and $E_{22}\otimes e_0$ span a $3$-dimensional pure $\ker(Q_1)$ subspace on which $Q_2 > 0$. On the remaining $1$-dimensional $Q_1$-positive direction $E_{11}\otimes e_0$, $B_{1,\mathrm{pp}} = (\frac{b}{2})$ and the exact $3\times 3$ Schur complement yields $S = (\frac{3ab}{20})$, giving $\kappa = \frac{3a}{10}$. By $0 \leftrightarrow 2$ ($a \leftrightarrow b$) symmetry, weight $e_2$ gives $\kappa = \frac{3b}{10}$. In the weight-$e_1$ block $\spanop\{E_{00}\otimes e_1, E_{10}\otimes e_0, E_{11}\otimes e_1, E_{12}\otimes e_2, E_{22}\otimes e_1\}$, eliminating $I_3\otimes e_1$ and taking the exact $2\times 2$ Schur complement over the pure $\ker(Q_1)$ subspace yields the $2\times 2$ reduced pair
+\[
+  B_{1,\mathrm{pp}}^{(1)} = \frac{1}{2}\begin{pmatrix} a & -a \\ -a & a + b \end{pmatrix}, \qquad
+  S^{(1)} = \frac{1}{20}\begin{pmatrix} a(5a+2b) & -a(5a+4b) \\ -a(5a+4b) & 5a^2+8ab+5b^2 \end{pmatrix},
+\]
+whose exact determinant is $\det(S^{(1)} - \kappa B_{1,\mathrm{pp}}^{(1)}) = \frac{ab}{80}\bigl(20\kappa^2 - 14(a+b)\kappa + 2a^2 + 5ab + 2b^2\bigr)$.
+
+\paragraph{Weight-$e_k$ Schur complements in Qutrit Heat-Bath (Theorem~\ref{thm:heat_bath_singularity}).}
+In the $5$-dimensional weight-$e_0$ block, $I_3\otimes e_0 \in \ker(Q_1)\cap\ker(Q_2)$, and $E_{01}\otimes e_1 - E_{00}\otimes e_0$, $E_{02}\otimes e_2 - E_{00}\otimes e_0$ span a $2$-dimensional pure $\ker(Q_1)$ subspace with exact $2\times 2$ determinant proportional to $D_{\HB}(p_0, p_1, p_2) > 0$. Eliminating this subspace by Schur complement onto the $2$-dimensional $Q_1$-positive subspace ($B_{1,\mathrm{pp}}^{(0)} = \frac{1}{2}\begin{psmallmatrix} p_1+p_2 & -p_1 \\ -p_1 & p_1 \end{psmallmatrix}$) yields
+\[
+  \det\bigl(S^{(0)} - \kappa B_{1,\mathrm{pp}}^{(0)}\bigr)
+  = \frac{p_1 p_2}{16\, D_{\HB}(p_0, p_1, p_2)}\bigl(3(p_0+p_1+p_2) - 2\kappa\bigr)\bigl(N_{\HB}(p_0, p_1, p_2) - 2\kappa\, D_{\HB}(p_0, p_1, p_2)\bigr),
+\]
+with identical structure (permuting $p_0, p_1, p_2$) on weights $e_1$ and $e_2$, certified across all $27\times 27$ entries in Suite~5 of \texttt{verify\_zero\_float.py}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+
+\bibitem{CarlenMaas2017}
+E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{Davies1974}
+E.~B.~Davies, \emph{Markovian master equations}, Comm.\ Math.\ Phys.\ \textbf{39} (1974), 91--110.
+
+\bibitem{ErikssonC14}
+L.~Eriksson, \emph{Exact Complete Bakry--\'Emery Curvature of Compact Lie-Algebra Lindbladians: The Quantum Milnor Law, Spin-Parity Boson--Fermion Dichotomy on Berger Spheres, Qubit Symmetric-Cubic Law, All-$N$ $\mathfrak{su}(N)$ Cartan-Free Survival, and the $j \ge 3/2$ Entanglement-Gap Threshold}, AIRR.SCIENCE \texttt{ARR-2026-7E41QKWH3P83BB30} v1 (2026).
+
+\bibitem{ErikssonC15}
+L.~Eriksson, \emph{Universal Degree-2 Commutator-Closure Criterion for Complete Bakry--\'Emery Finiteness, Exact All-$(N,\lambda)$ $\mathfrak{su}(N)$ Cartan--Berger Curvature, $\mathfrak{so}(N)$ Three-Level Spectrum with $D_4$ Triality, and Constructive Milnor Saturation}, AIRR.SCIENCE \texttt{ARR-2026-66QFBXGVM58MPV18} v1 (2026).
+
+\bibitem{GaoJungeLaRacuente2020}
+L.~Gao, M.~Junge, and N.~LaRacuente, \emph{Fisher information and logarithmic Sobolev inequality for matrix-valued functions}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 3409--3478.
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Comm.\ Math.\ Phys.\ \textbf{387} (2021), 761--791.
+
+\bibitem{WirthZhang2023}
+M.~Wirth and H.~Zhang, \emph{Curvature-dimension conditions for symmetric quantum Markov semigroups}, Ann.\ Henri Poincar\'e \textbf{24} (2023), 717--750.
+
+\end{thebibliography}
+
+\end{document}

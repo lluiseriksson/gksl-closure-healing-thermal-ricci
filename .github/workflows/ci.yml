@@ -1,0 +1,28 @@
+name: CI — Lean 4.36.0 & Zero-Float Exact Verification
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Layer 1 — Verify Lean 4.36.0 (-DwarningAsError=true, 15 theorems)
+        run: |
+          lean --version
+          lean -DwarningAsError=true lean/GKSLClosureThermalRicci.lean
+
+      - name: Layer 2 — Verify Zero-Float Exact Q(i) Suite & Master SHA-256
+        run: |
+          python3 verify/verify_zero_float.py
+          python3 -c "import json; d=json.load(open('verify/c16_exact_certificate.json')); assert d['ast_audit']=='ZERO_FLOAT_AST_CLEAN'; assert d['master_sha256']=='d49c0da02e7399a0eee7510abdd295a33ed8255135d65afbf1ebbc0853aa84df'; print('CI_SHA256_MATCH_OK')"

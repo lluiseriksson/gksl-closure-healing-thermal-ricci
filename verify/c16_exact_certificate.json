@@ -1,0 +1,248 @@
+{
+  "arr_id": "ARR-2026-3NYEJP0PESPZA7NN",
+  "ast_audit": "ZERO_FLOAT_AST_CLEAN",
+  "certificates": {
+    "suite_1_universal_gksl_healing_rwa": {
+      "1a_hamiltonian_healing_d3": {
+        "dim_S2": 7,
+        "minus_H_closure": false,
+        "minus_H_cross_leak_minus_inf": true,
+        "no_H_closure": false,
+        "no_H_cross_leak_minus_inf": true,
+        "plus_H_closure": true,
+        "plus_H_finite_bracket": "[-63, -62)"
+      },
+      "1b_bohr_rwa_invariance_exact_27x27": {
+        "H_diag": [
+          "0",
+          "7/3",
+          "19/5"
+        ],
+        "Q1_entrywise_identical": true,
+        "Q2_entrywise_identical": true
+      },
+      "1c_universal_10_case_exact_match": {
+        "block_E01_plus_2E22": {
+          "closure_in_S2": true,
+          "dim_S2": 3,
+          "finite_exact": true
+        },
+        "jordan_1jump": {
+          "closure_in_S2": false,
+          "dim_S2": 3,
+          "finite_exact": false
+        },
+        "jordan_pair": {
+          "closure_in_S2": false,
+          "dim_S2": 7,
+          "finite_exact": false
+        },
+        "normal_commH": {
+          "closure_in_S2": true,
+          "dim_S2": 3,
+          "finite_exact": true
+        },
+        "normal_noH": {
+          "closure_in_S2": true,
+          "dim_S2": 3,
+          "finite_exact": true
+        },
+        "normal_noncommH": {
+          "closure_in_S2": false,
+          "dim_S2": 3,
+          "finite_exact": false
+        },
+        "rank1_E01": {
+          "closure_in_S2": true,
+          "dim_S2": 2,
+          "finite_exact": true
+        },
+        "unitary_HinS2": {
+          "closure_in_S2": true,
+          "dim_S2": 3,
+          "finite_exact": true
+        },
+        "unitary_noH": {
+          "closure_in_S2": true,
+          "dim_S2": 3,
+          "finite_exact": true
+        },
+        "unitary_noncommH": {
+          "closure_in_S2": false,
+          "dim_S2": 3,
+          "finite_exact": false
+        }
+      }
+    },
+    "suite_2_qubit_gad_dephasing": {
+      "2a_pure_gad_thermal_invariance": {
+        "p=0": "1/2",
+        "p=1": "1/2",
+        "p=1/2": "1/2",
+        "p=1/5": "1/2",
+        "p=4/5": "1/2"
+      },
+      "2b_zero_temp_exact_min_half_2g": {
+        "g=0": "1/2",
+        "g=1": "1/2",
+        "g=1/10": "1/5",
+        "g=1/4": "1/2",
+        "g=5": "1/2"
+      },
+      "2c_isospectral_crossing_g_quarter_exact": {
+        "p=0": "1/2",
+        "p=1/2": "3/4",
+        "p=1/5": "33/50",
+        "p=3/10": "71/100"
+      }
+    },
+    "suite_3_spin_j_thermal_ladder": {
+      "3a_g0_closure_collapse_j1_to_2": {
+        "j=1": {
+          "closure_pass": false,
+          "dim_S2": 7
+        },
+        "j=2": {
+          "closure_pass": false,
+          "dim_S2": 7
+        },
+        "j=3/2": {
+          "closure_pass": false,
+          "dim_S2": 7
+        }
+      },
+      "3b_all_j_analytic_3term_witness_exact": {
+        "j=1": {
+          "g=1,p=3/10": "-7/20",
+          "g=1/2,p=3/10": "-3/5",
+          "g=2,p=1/5": "-21/40"
+        },
+        "j=2": {
+          "g=1,p=3/10": "-3/4",
+          "g=1/2,p=3/10": "-1",
+          "g=2,p=1/5": "-9/8"
+        },
+        "j=3": {
+          "g=1,p=3/10": "-23/20",
+          "g=1/2,p=3/10": "-7/5",
+          "g=2,p=1/5": "-69/40"
+        },
+        "j=3/2": {
+          "g=1,p=3/10": "-11/20",
+          "g=1/2,p=3/10": "-4/5",
+          "g=2,p=1/5": "-33/40"
+        },
+        "j=5/2": {
+          "g=1,p=3/10": "-19/20",
+          "g=1/2,p=3/10": "-6/5",
+          "g=2,p=1/5": "-57/40"
+        }
+      },
+      "3c_full_global_psd_attainment_j1_j32": {
+        "j=1": {
+          "g=1,p=3/10": {
+            "exact_global_kappa": "-7/20",
+            "sectors_certified": 7
+          },
+          "g=1/2,p=3/10": {
+            "exact_global_kappa": "-3/5",
+            "sectors_certified": 7
+          },
+          "g=2,p=3/10": {
+            "exact_global_kappa": "-9/40",
+            "sectors_certified": 7
+          }
+        },
+        "j=3/2": {
+          "g=1,p=3/10": {
+            "exact_global_kappa": "-11/20",
+            "sectors_certified": 10
+          },
+          "g=1/2,p=3/10": {
+            "exact_global_kappa": "-4/5",
+            "sectors_certified": 10
+          },
+          "g=2,p=3/10": {
+            "exact_global_kappa": "-17/40",
+            "sectors_certified": 10
+          }
+        }
+      }
+    },
+    "suite_4_davies_connectivity_paradox": {
+      "4a_P3_glauber_exact_global_positive": {
+        "x=1": "3/20",
+        "x=1/10": "3/110",
+        "x=1/100": "3/1010",
+        "x=1/2": "1/10",
+        "x=1/4": "3/50"
+      },
+      "4b_K3_glauber_exact_sign_change": {
+        "x=1": {
+          "edge_012": "5/4",
+          "exact_global_kappa": "7/12",
+          "sign": "positive"
+        },
+        "x=1/10": {
+          "exact_global_kappa": "-665/2222",
+          "sign": "negative"
+        },
+        "x=1/100": {
+          "exact_global_kappa": "-969695/2020202",
+          "sign": "negative"
+        },
+        "x=1/4": {
+          "exact_global_kappa": "1/170",
+          "sign": "positive"
+        },
+        "x=6/25": {
+          "exact_global_kappa": "-595/40982",
+          "sign": "negative"
+        }
+      },
+      "4c_d4_connectivity_paradox_x_1_10": {
+        "K4_edge_012_strictly_negative": "-58493/202202",
+        "P4_full_64x64_strict_lower_bound": "1/500",
+        "sectors_certified": 28
+      }
+    },
+    "suite_5_qutrit_heat_bath_singularity": {
+      "5a_heat_bath_d3_exact_global_law": {
+        "dir_r100_near_T0": {
+          "exact_kappa": "-48480049530049/103019697000100",
+          "positive": false
+        },
+        "dir_r1_near_T0": {
+          "exact_kappa": "-9157/99100",
+          "positive": false
+        },
+        "gibbs_x_13_50": {
+          "exact_kappa": "-4522057/1387985886",
+          "positive": false
+        },
+        "gibbs_x_27_100": {
+          "exact_kappa": "380591207/45805862414",
+          "positive": true
+        },
+        "half_quarter": {
+          "exact_kappa": "3/11",
+          "positive": true
+        },
+        "three_fifths": {
+          "exact_kappa": "1/5",
+          "positive": true
+        },
+        "uniform": {
+          "exact_kappa": "7/18",
+          "positive": true
+        }
+      },
+      "5b_zero_temp_discontinuous_jump": {
+        "exact_p_1_0_0_kappa": "1/2",
+        "gibbs_limit_beta_to_inf": "-1/2",
+        "jump_magnitude": "1"
+      }
+    }
+  },
+  "master_sha256": "d49c0da02e7399a0eee7510abdd295a33ed8255135d65afbf1ebbc0853aa84df"
+}
