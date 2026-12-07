@@ -17,7 +17,7 @@
 5. **Theorem 7.1 (Exact Rational Qutrit Heat-Bath Law & Zero-Temperature Directional Essential Singularity):** Exact global rational law $\kappa_0(p_0, p_1, p_2)$ on $p_0 \ge p_1 \ge p_2 > 0$, Gibbs sign change at $\beta_c^{\mathrm{HB}} \approx 1.3364$, directional limit $-\frac{r^2-r+1}{2(r^2+3r+1)} \in (-\frac{1}{2}, -\frac{1}{10}]$ as $p_0 \to 1, p_1/p_2 = r$, and discontinuous $+1$ jump to $\kappa_{\mathrm{HB}}(1,0,0) = +\frac{1}{2}$.
 
 ## Dual Machine Verification
-- **Layer 1 (Lean 4.36.0, `Init`-only):** `lean/GKSLClosureThermalRicci.lean` — 15 substantive all-parameter theorems, zero Mathlib, zero `sorry`, zero `native_decide`, zero custom axioms:
+- **Layer 1 (Lean 4.36.0, `Init`-only):** `lean/GKSLClosureThermalRicci.lean` — 16 substantive all-parameter theorems, zero Mathlib, zero `sorry`, zero `native_decide`, zero custom axioms:
   ```bash
   lean -DwarningAsError=true lean/GKSLClosureThermalRicci.lean
   ```
